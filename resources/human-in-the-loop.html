@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Human-in-the-Loop, Explained — why 'agents prepare, people decide' is the right design for insurance, and how confidence thresholds keep humans in control.">
+<title>Human-in-the-Loop, Explained — Rivus</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="../platform.html">Platform</a></li>
+      <li><a href="../solutions.html">Solutions</a></li>
+      <li><a href="../resources.html" class="active">Resources</a></li>
+      <li><a href="../whitepaper.html">White Paper</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../about.html#contact" class="nav-cta">Request Demo</a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-narrow">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../resources.html">Resources</a> / Human-in-the-Loop, Explained</div>
+    <span class="resource-tag">Learning Guide · Intermediate</span>
+    <h1>Human-in-the-Loop, Explained</h1>
+    <p class="article-meta">June 2026 · ~6 min read</p>
+    <p class="lead">"Agents prepare, people decide" sounds like a slogan. It's actually a specific architecture — and it's what makes AI safe to use in a regulated carrier.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+    <div class="prose">
+      <p>Human-in-the-loop (HITL) is the design principle that a human makes or confirms every consequential decision, while the machine does the preparation. In insurance, it's not optional — it's the only responsible way to deploy AI against decisions that affect coverage, claims, and customers.</p>
+
+      <h2>The division of labour</h2>
+      <p>Think of each transaction as having two parts: the <strong>assembly</strong> and the <strong>judgment</strong>.</p>
+      <ul>
+        <li><strong>Assembly</strong> is tedious and mechanical: reading the broker email, extracting fields from the application, comparing requested coverage to the expiring policy, drafting the proposed transaction. This is where underwriters lose 40–60% of their time today. The AI does this.</li>
+        <li><strong>Judgment</strong> is where expertise lives: is this risk acceptable? Is this claim covered? Is the rationale sound? The human does this.</li>
+      </ul>
+      <p>HITL puts the machine on assembly and the human on judgment — playing each to its strength.</p>
+
+      <h2>Confidence thresholds: the control knob</h2>
+      <p>The mechanism that keeps humans in control is the confidence threshold. Every agent reports how confident it is in its output. Each workflow sets a threshold below which human review is mandatory.</p>
+
+      <blockquote>High confidence + low stakes → flows quickly. Low confidence or high stakes → escalated to a human, with all the evidence attached.</blockquote>
+
+      <p>This is tunable. A routine address change might auto-flow with light review; a commercial property bind at the top of an underwriter's authority might require review no matter how confident the agent is. The carrier decides where the lines sit — and can move them as trust builds.</p>
+
+      <h2>The review console: built for speed</h2>
+      <p>HITL only works if review is fast. If checking the machine takes as long as doing the work, you've gained nothing. The human review console is designed for this:</p>
+      <ul>
+        <li>A prioritized work queue, so the most important items surface first.</li>
+        <li>An AI-generated summary of what's being proposed and why.</li>
+        <li>The proposed transaction, ready to approve or edit.</li>
+        <li><strong>Source evidence beside every field</strong> — click any value to see the document it came from.</li>
+      </ul>
+      <p>The design target is under 10 minutes of human review per transaction. Progressive disclosure does the heavy lifting: the summary shows what needs attention; the detail is one click away when you want it.</p>
+
+      <h2>Why this beats full automation</h2>
+      <p>Full automation is tempting until something goes wrong unsupervised. In a regulated business, a silent error isn't just a bug — it's a conduct issue. HITL keeps a human accountable for every consequential decision, which means:</p>
+      <ul>
+        <li>Errors are caught before they become transactions.</li>
+        <li>Edge cases get human wisdom instead of a model's best guess.</li>
+        <li>The audit trail records a real human judgment with a rationale — exactly what regulators want to see.</li>
+      </ul>
+
+      <h2>Why this beats the status quo</h2>
+      <p>Today, humans do both the assembly and the judgment, and they're exhausted by the assembly. HITL removes the drudgery while preserving — and actually strengthening — human control. Underwriters spend their time on risk, not data entry. The work is faster, more consistent, and fully recorded.</p>
+
+      <div class="callout"><p><strong>The principle, stated plainly:</strong> the machine never acts alone on anything that matters, and the human never wastes time on anything that doesn't. <a href="ai-governance-insurance.html">See how governance enforces this →</a></p></div>
+
+      <hr>
+      <p class="muted">Related: <a href="what-is-ai-first-insurance.html">What Is an AI-First Insurance Platform?</a> · <a href="audit-trail-advantage.html">The Audit Trail Advantage</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="cta-band">
+      <h2>See the review console in action.</h2>
+      <p>Ten minutes of demo will show you exactly how fast supervised review can be.</p>
+      <div class="btn-row"><a href="../about.html#contact" class="btn-primary">Schedule a Demo</a><a href="../resources.html" class="btn-secondary">More Resources</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+        <p>The AI-first insurance automation platform for Ontario mutual P&C carriers. Workflow, audit, and intelligence — beside your legacy systems.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../platform.html">Platform</a></li><li><a href="../solutions.html">Solutions</a></li><li><a href="../index.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="../resources.html">Resource Library</a></li><li><a href="../whitepaper.html">Flagship White Paper</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../about.html#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rivus. All rights reserved.</span>
+      <span class="disclaimer">Rivus is an independent platform and is not affiliated with any policy administration system vendor. Content is provided for informational purposes and does not constitute a binding offer.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Technology Stack & Why It's Chosen — every major component of the Rivus platform, the rationale behind it, and how vendor-neutral model abstraction prevents lock-in.">
+<title>The Technology Stack &amp; Why It's Chosen — Rivus</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="../platform.html">Platform</a></li>
+      <li><a href="../solutions.html">Solutions</a></li>
+      <li><a href="../resources.html" class="active">Resources</a></li>
+      <li><a href="../whitepaper.html">White Paper</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../about.html#contact" class="nav-cta">Request Demo</a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-narrow">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../resources.html">Resources</a> / The Technology Stack</div>
+    <span class="resource-tag">Learning Guide · Technical</span>
+    <h1>The Technology Stack &amp; Why It's Chosen</h1>
+    <p class="article-meta">June 2026 · ~8 min read</p>
+    <p class="lead">Every component is chosen against three criteria: production reliability in regulated industries, an open-source core, and the ability to run on Canadian infrastructure.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+    <div class="prose">
+      <p>Technology choices in a regulated carrier are governance choices. A flashy framework that can't be hosted in Canada, or a proprietary engine that locks you into one vendor, is a liability regardless of how well it demos. The stack below is deliberately boring in the best way — every piece has a track record, an open-source license, and a Canadian-hosting path.</p>
+
+      <h2>The three criteria</h2>
+      <ul>
+        <li><strong>Production reliability.</strong> Every component has a real track record in demanding, often regulated, environments.</li>
+        <li><strong>Open-source core.</strong> No critical capability depends on a proprietary black box you can't inspect or replace.</li>
+        <li><strong>Canadian hosting capability.</strong> Everything can run on Canadian infrastructure with data-residency controls.</li>
+      </ul>
+
+      <h2>The components, and why</h2>
+      <table>
+        <thead><tr><th>Component</th><th>Technology</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>API server</td><td>Python · FastAPI · Pydantic</td><td>Async-native, automatic validation and OpenAPI docs, deep ecosystem.</td></tr>
+          <tr><td>Web UI</td><td>React · TypeScript · Vite · TanStack Query</td><td>Modern developer experience, fast builds, excellent data-fetching patterns.</td></tr>
+          <tr><td>Database</td><td>PostgreSQL + <code>pgvector</code></td><td>Proven reliability plus native vector search for AI retrieval — one database, not two.</td></tr>
+          <tr><td>ORM &amp; migrations</td><td>SQLAlchemy · Alembic</td><td>Mature, well-documented, fully change-tracked schema.</td></tr>
+          <tr><td>Browser automation</td><td>Playwright</td><td>Modern API, multi-browser, reliable selectors and waits.</td></tr>
+          <tr><td>AI orchestration</td><td>LangGraph</td><td>Agent-graph construction, state management, and tool use.</td></tr>
+          <tr><td>Durable workflows</td><td>Temporal (when justified)</td><td>For long-running workflows spanning days or weeks with timers.</td></tr>
+          <tr><td>Document processing</td><td>Docling · Tesseract</td><td>Document parsing plus open-source OCR.</td></tr>
+          <tr><td>Identity</td><td>Keycloak</td><td>Open-source IAM with SAML/OIDC and fine-grained RBAC.</td></tr>
+          <tr><td>Observability</td><td>OpenTelemetry · Prometheus · Grafana · Loki</td><td>Industry-standard metrics, traces, and logs.</td></tr>
+          <tr><td>Containerization</td><td>Docker · Docker Compose</td><td>Simple, reproducible deployments, on-prem or cloud.</td></tr>
+          <tr><td>Reverse proxy</td><td>Caddy · Traefik</td><td>Automatic TLS, simple configuration.</td></tr>
+          <tr><td>Model abstraction</td><td>OpenAI-compatible</td><td>Supports any provider — cloud or local — behind one interface.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>The architectural keystone: model abstraction</h2>
+      <p>The single most important choice for a Canadian mutual is the OpenAI-compatible model abstraction layer. It means the platform doesn't care <em>which</em> language model it talks to. A carrier can start with a cloud provider for speed of deployment, then transition to locally-hosted models (via Ollama or vLLM, on-premises or in a Canadian data centre) for data sovereignty — <strong>without changing platform code</strong>.</p>
+
+      <blockquote>Cloud to launch. Local to comply. Same code either way.</blockquote>
+
+      <p>And every model interaction is logged with its prompt version, model identifier, input hash, and output — so AI decisions are fully auditable regardless of which model produced them. <a href="ai-governance-insurance.html">See how this feeds AI governance →</a></p>
+
+      <h2>Why a modular monolith, not microservices</h2>
+      <p>The platform runs as four independently deployable processes — web, API, data, and workers — following a modular-monolith pattern. This gives clear separation of concerns without the operational overhead of a sprawling microservice fleet. For a mutual's IT team, that means a system that's straightforward to deploy with Docker Compose, observe with standard tooling, and reason about — not a distributed-systems research project.</p>
+
+      <div class="callout"><p><strong>The throughline:</strong> nothing in this stack ties you to a single vendor, nothing requires sending data outside Canada, and nothing here is unproven. Boring, in insurance, is a feature.</p></div>
+
+      <hr>
+      <p class="muted">Related: <a href="browser-automation-legacy-pas.html">Browser Automation for Legacy PAS</a> · <a href="../platform.html#tech">Platform: Technology</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Talk architecture with our team.</h2>
+      <p>Bring your IT and security leads. We'll go as deep as you want.</p>
+      <div class="btn-row"><a href="../about.html#contact" class="btn-primary">Schedule a Demo</a><a href="../resources.html" class="btn-secondary">More Resources</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+        <p>The AI-first insurance automation platform for Ontario mutual P&C carriers. Workflow, audit, and intelligence — beside your legacy systems.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../platform.html">Platform</a></li><li><a href="../solutions.html">Solutions</a></li><li><a href="../index.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="../resources.html">Resource Library</a></li><li><a href="../whitepaper.html">Flagship White Paper</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../about.html#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rivus. All rights reserved.</span>
+      <span class="disclaimer">Rivus is an independent platform and is not affiliated with any policy administration system vendor. Content is provided for informational purposes and does not constitute a binding offer.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
