@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Insurance & AI Glossary — plain-language definitions of the terms used across the Rivus platform, from BPMN to touchless rate to pgvector.">
+<title>Insurance &amp; AI Glossary — Rivus</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="../platform.html">Platform</a></li>
+      <li><a href="../solutions.html">Solutions</a></li>
+      <li><a href="../resources.html" class="active">Resources</a></li>
+      <li><a href="../whitepaper.html">White Paper</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../about.html#contact" class="nav-cta">Request Demo</a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-narrow">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../resources.html">Resources</a> / Glossary</div>
+    <span class="resource-tag">Reference</span>
+    <h1>Insurance &amp; AI Glossary</h1>
+    <p class="lead">The terms used across this site, defined plainly — for boards, operators, and IT leaders alike.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+    <div class="prose">
+      <h2>Insurance operations</h2>
+      <p><strong>PAS (Policy Administration System).</strong> The core system that stores policies and processes transactions — issuance, endorsements, renewals, cancellations. The legacy PAS is what Rivus sits beside.</p>
+      <p><strong>BMS (Broker Management System).</strong> The software brokers use to manage clients and submit business to carriers.</p>
+      <p><strong>FNOL (First Notice of Loss).</strong> The first report that a loss has occurred — the event that begins the claims process.</p>
+      <p><strong>Endorsement.</strong> A mid-term change to an in-force policy (e.g. adding a vehicle), often requiring premium proration.</p>
+      <p><strong>Proration.</strong> Calculating the premium owed or refunded for the portion of a policy term affected by a change or cancellation.</p>
+      <p><strong>Underwriting leakage.</strong> Premium lost through inconsistent or incorrect application of underwriting guidelines — money left on the table.</p>
+      <p><strong>Policy snapshot.</strong> A point-in-time record of a policy's complete state, enabling "what did this policy look like on a given date?" queries.</p>
+      <p><strong>CSIO / XML.</strong> Standardized data formats used to exchange insurance information between brokers and carriers in Canada.</p>
+
+      <h2>Regulation &amp; governance</h2>
+      <p><strong>FSRA.</strong> The Financial Services Regulatory Authority of Ontario — the provincial regulator overseeing P&C insurers, including market-conduct examinations.</p>
+      <p><strong>OSFI.</strong> The Office of the Superintendent of Financial Institutions — the federal prudential regulator for many Canadian financial institutions.</p>
+      <p><strong>PIPEDA.</strong> Canada's federal private-sector privacy law governing the collection, use, and disclosure of personal information.</p>
+      <p><strong>Data residency.</strong> The requirement or practice of keeping data within a specific jurisdiction — for Canadian carriers, typically within Canada.</p>
+      <p><strong>Model risk management.</strong> The discipline of governing the risks introduced by models (including AI) — versioning, validation, monitoring, and documentation.</p>
+      <p><strong>RBAC (Role-Based Access Control).</strong> Granting permissions based on a user's role, so people can only do what their role allows (e.g. authority limits by line and amount).</p>
+      <p><strong>Separation of duties.</strong> Ensuring no single person controls an entire sensitive process — e.g. distinct underwriter, reviewer, and approver roles.</p>
+
+      <h2>AI &amp; the platform</h2>
+      <p><strong>AI-first.</strong> A system designed around AI agents as first-class participants, with humans supervising — as opposed to AI bolted onto a legacy product. <a href="what-is-ai-first-insurance.html">Full explainer →</a></p>
+      <p><strong>Agent.</strong> A narrowly-scoped AI worker with one defined job, a versioned prompt, and a confidence threshold.</p>
+      <p><strong>Human-in-the-loop (HITL).</strong> A design where a human makes or confirms every consequential decision while the machine handles preparation. <a href="human-in-the-loop.html">Full explainer →</a></p>
+      <p><strong>Confidence threshold.</strong> The score below which an agent's output must be reviewed by a human before proceeding.</p>
+      <p><strong>Touchless rate.</strong> The percentage of transactions completed fully automatically, without human intervention.</p>
+      <p><strong>Audit trail.</strong> A complete, reconstructable record of how each decision was made — evidence, rules, model versions, and human rationale. <a href="audit-trail-advantage.html">Why it's the wedge →</a></p>
+      <p><strong>Provenance.</strong> The traceable origin of a piece of data — which document, image, or system it came from.</p>
+      <p><strong>Browser automation.</strong> Driving a system's web interface programmatically (via Playwright) to automate systems without an API. <a href="browser-automation-legacy-pas.html">Technical brief →</a></p>
+      <p><strong>Model abstraction.</strong> An interface that lets the platform use any language model — cloud or local — without code changes.</p>
+
+      <h2>Technology</h2>
+      <p><strong>FastAPI.</strong> A modern, async Python web framework used for the platform's API server.</p>
+      <p><strong>PostgreSQL.</strong> The open-source relational database used as the system of record.</p>
+      <p><strong>pgvector.</strong> A PostgreSQL extension that adds vector similarity search — used for AI document retrieval — inside the same database.</p>
+      <p><strong>Playwright.</strong> A browser-automation framework that drives web pages reliably across browsers.</p>
+      <p><strong>LangGraph.</strong> A framework for building AI agent graphs with state management and tool use.</p>
+      <p><strong>Temporal.</strong> A durable-workflow engine for long-running processes that span days or weeks.</p>
+      <p><strong>Keycloak.</strong> An open-source identity and access management system supporting SAML/OIDC and RBAC.</p>
+      <p><strong>Ollama / vLLM.</strong> Tools for running language models locally — enabling inference without sending data to a cloud provider.</p>
+      <p><strong>Modular monolith.</strong> An architecture with clear internal module boundaries deployed as a small number of processes — the benefits of separation without microservice sprawl.</p>
+
+      <hr>
+      <p class="muted">Still stuck on a term? <a href="faq.html">Check the FAQ</a> or <a href="../about.html#contact">ask us directly</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+        <p>The AI-first insurance automation platform for Ontario mutual P&C carriers. Workflow, audit, and intelligence — beside your legacy systems.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../platform.html">Platform</a></li><li><a href="../solutions.html">Solutions</a></li><li><a href="../index.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="../resources.html">Resource Library</a></li><li><a href="../whitepaper.html">Flagship White Paper</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../about.html#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rivus. All rights reserved.</span>
+      <span class="disclaimer">Rivus is an independent platform and is not affiliated with any policy administration system vendor. Content is provided for informational purposes and does not constitute a binding offer.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

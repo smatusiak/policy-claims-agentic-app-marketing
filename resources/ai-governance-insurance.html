@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Governing AI in Insurance Operations — a practical framework for model selection, prompt versioning, confidence thresholds, and audit in a regulated carrier.">
+<title>Governing AI in Insurance Operations — Rivus</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="../platform.html">Platform</a></li>
+      <li><a href="../solutions.html">Solutions</a></li>
+      <li><a href="../resources.html" class="active">Resources</a></li>
+      <li><a href="../whitepaper.html">White Paper</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../about.html#contact" class="nav-cta">Request Demo</a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-narrow">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../resources.html">Resources</a> / Governing AI in Insurance Operations</div>
+    <span class="resource-tag">White Paper</span>
+    <h1>Governing AI in Insurance Operations</h1>
+    <p class="article-meta">June 2026 · ~10 min read</p>
+    <p class="lead">AI in a regulated carrier isn't a model — it's a control system. Here's a practical framework for deploying it without losing the auditability your regulator expects.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+    <div class="prose">
+      <p>The hesitation most mutual boards feel about AI is reasonable. The technology is powerful, the failure modes are unfamiliar, and "the model decided" is not a sentence anyone wants to say in a market-conduct examination. The answer is not to avoid AI — it's to govern it the way you'd govern any other control in a regulated business: with versioning, scope limits, thresholds, and a complete record.</p>
+
+      <h2>The five pillars of AI governance</h2>
+
+      <h3>1. Model selection and abstraction</h3>
+      <p>Which model runs which task should be a configuration decision, not a code change. A vendor-neutral, OpenAI-compatible abstraction lets you start on a cloud model for speed and move to locally-hosted inference (Ollama, vLLM) for data sovereignty — without rewriting the platform. Every model interaction is logged with the model identifier, prompt version, an input hash, and the output, so any AI decision can be reproduced and explained later.</p>
+
+      <h3>2. Prompt versioning and rollback</h3>
+      <p>Prompts are configuration that changes behaviour, so they're treated like code: version-controlled, reviewed, and rollback-able. When an agent's behaviour shifts, you can see exactly which prompt version produced which result — and revert if a change degrades quality. This is the AI analogue of change management for business rules.</p>
+
+      <h3>3. Agent scope and permissions</h3>
+      <p>Each of the platform's specialized agents has a narrow, explicit job and a permission boundary: which data it can read, which it can write, and what it is forbidden from doing. An extraction agent reads documents and proposes field values; it does not bind policies. Scope limits keep the blast radius of any single agent small and inspectable.</p>
+
+      <h3>4. Confidence thresholds and human-in-the-loop</h3>
+      <p>Every agent produces a confidence score. Below a configured threshold, human review is mandatory — no exceptions. This is the mechanism that keeps people in control: the platform escalates uncertainty to a human rather than guessing. Thresholds are tunable per workflow and per line of business, so a high-stakes commercial bind can demand more certainty than a routine address change.</p>
+
+      <blockquote>The goal isn't a model that's always right. It's a system that always knows when it might be wrong — and asks.</blockquote>
+
+      <h3>5. Audit and explainability</h3>
+      <p>Governance is only real if it's recorded. Every AI recommendation is captured alongside its evidence, confidence, model, and prompt version, and linked into the transaction's audit trail. That means an AI-assisted decision is <em>more</em> explainable than a purely manual one, not less — because the manual decision rarely records its reasoning at all.</p>
+
+      <h2>Mapping to regulatory expectations</h2>
+      <p>This framework maps cleanly onto the expectations regulated financial institutions already face:</p>
+      <table>
+        <thead><tr><th>Expectation</th><th>How the framework satisfies it</th></tr></thead>
+        <tbody>
+          <tr><td>Model risk management</td><td>Versioned prompts and rules; logged model identifiers and inputs; reproducible outputs.</td></tr>
+          <tr><td>Separation of duties</td><td>Agent scope limits + RBAC across underwriter, reviewer, approver roles.</td></tr>
+          <tr><td>Data residency (PIPEDA)</td><td>Local-LLM inference keeps PII within Canadian jurisdiction.</td></tr>
+          <tr><td>Market-conduct examination</td><td>Complete, reconstructable evidence chain per transaction.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What good governance feels like day-to-day</h2>
+      <p>For the people doing the work, well-governed AI is almost invisible. Submissions arrive pre-processed. Confident, low-risk items flow through quickly; uncertain or high-stakes items surface for review with all their evidence attached. Nothing acts unsupervised, and nothing is a black box. The underwriter's judgment is amplified, not replaced — and every step is on the record.</p>
+
+      <div class="callout"><p><strong>Bottom line:</strong> AI governance in insurance isn't a constraint on the technology — it's what makes the technology deployable in a regulated carrier at all. Build it in from the first agent, not after the first incident.</p></div>
+
+      <hr>
+      <p class="muted">Related reading: <a href="human-in-the-loop.html">Human-in-the-Loop, Explained</a> · <a href="audit-trail-advantage.html">The Audit Trail Advantage</a> · <a href="../whitepaper.html">Flagship White Paper</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Deploy AI you can defend.</h2>
+      <p>See the governance and control plane in a live walkthrough.</p>
+      <div class="btn-row"><a href="../about.html#contact" class="btn-primary">Schedule a Demo</a><a href="../resources.html" class="btn-secondary">More Resources</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+        <p>The AI-first insurance automation platform for Ontario mutual P&C carriers. Workflow, audit, and intelligence — beside your legacy systems.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../platform.html">Platform</a></li><li><a href="../solutions.html">Solutions</a></li><li><a href="../index.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="../resources.html">Resource Library</a></li><li><a href="../whitepaper.html">Flagship White Paper</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../about.html#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rivus. All rights reserved.</span>
+      <span class="disclaimer">Rivus is an independent platform and is not affiliated with any policy administration system vendor. Content is provided for informational purposes and does not constitute a binding offer.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

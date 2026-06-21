@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Browser Automation for Legacy PAS — how AI-assisted discovery and deterministic Playwright execution automate systems that never had an API, safely and auditably.">
+<title>Browser Automation for Legacy PAS — Rivus</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="../platform.html">Platform</a></li>
+      <li><a href="../solutions.html">Solutions</a></li>
+      <li><a href="../resources.html" class="active">Resources</a></li>
+      <li><a href="../whitepaper.html">White Paper</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../about.html#contact" class="nav-cta">Request Demo</a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-narrow">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../resources.html">Resources</a> / Browser Automation for Legacy PAS</div>
+    <span class="resource-tag">Technical Brief</span>
+    <h1>Browser Automation for Legacy PAS</h1>
+    <p class="article-meta">June 2026 · ~8 min read</p>
+    <p class="lead">Your policy system may never get an API. That's fine. Here's how AI-assisted discovery plus deterministic execution automates it anyway — without the brittleness that gives RPA a bad name.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+    <div class="prose">
+      <p>The integration problem at most mutuals is blunt: the legacy PAS has no usable API. Where modern systems expose endpoints, the legacy core exposes screens — forms designed for a human with a keyboard. Traditional integration projects stall here, and "robotic process automation" pilots often collapse under their own fragility within months.</p>
+
+      <p>Browser automation solves this differently. Instead of waiting for an API that may never come, the platform drives the existing screens the way a careful, tireless employee would — but with full logging, verification, and a fallback to the manual process whenever something looks wrong.</p>
+
+      <h2>Two modes: discovery and production</h2>
+
+      <h3>Discovery mode</h3>
+      <p>An AI agent watches a human perform a transaction once — say, processing a renewal — and generates a Playwright script that reproduces those steps. Instead of an engineer reverse-engineering every field and button over weeks, the carrier's own staff demonstrate the workflow, and the platform captures it. This collapses connector build time from months to days.</p>
+
+      <h3>Production mode</h3>
+      <p>The generated script then runs <strong>deterministically</strong>. This is the crucial distinction: discovery uses AI, but production execution does not improvise. The script does exactly what was approved, every time, with retry logic, timeouts, and explicit failure detection. The result is the reliability of code with the build speed of demonstration.</p>
+
+      <blockquote>AI to learn the path. Deterministic execution to walk it. Never an LLM clicking buttons in production on a hunch.</blockquote>
+
+      <h2>Handling the messy reality</h2>
+      <p>Real legacy systems throw real obstacles. Production connectors are built to handle them gracefully:</p>
+      <ul>
+        <li><strong>MFA and login flows</strong> — managed with secure credential handling, never secrets in code or logs.</li>
+        <li><strong>Session expiration</strong> — detected and recovered without losing transaction state.</li>
+        <li><strong>Screen layout changes</strong> — flagged when selectors drift, so a connector degrades to human review rather than silently corrupting data.</li>
+        <li><strong>Slow or flaky pages</strong> — handled with explicit waits, retries, and timeouts.</li>
+      </ul>
+
+      <h2>The non-negotiable: no undetected failures</h2>
+      <p>The single most important property of production automation is that it never silently does the wrong thing. Every automated action has a verification step. If the result doesn't match what was expected — a field didn't save, a confirmation didn't appear — the transaction is halted and surfaced to a human. The legacy manual process is always available as a safe fallback, so automation adds capability without becoming a single point of failure.</p>
+
+      <div class="callout"><p><strong>Target metric:</strong> zero undetected automation failures. A failure caught by monitoring and routed to a person is a normal day. A failure that quietly writes bad data is the only outcome that's unacceptable — and the architecture is designed to make it impossible.</p></div>
+
+      <h2>Everything is logged for audit</h2>
+      <p>Because automation runs through the platform, every step it takes joins the same audit trail as everything else: which screens were visited, which values were entered, what the system returned, and whether verification passed. An automated transaction is therefore <em>more</em> traceable than the manual equivalent — a human entering data by hand leaves no such record.</p>
+
+      <h2>Why this beats waiting for an API</h2>
+      <p>Even when a PAS vendor eventually ships an API, browser automation remains valuable: it covers the long tail of systems — broker portals, rating engines, government sites — that will never expose one. It's the universal integration method, and it lets a mutual start automating in weeks rather than waiting on a vendor roadmap measured in years.</p>
+
+      <hr>
+      <p class="muted">Related reading: <a href="technology-stack.html">The Technology Stack &amp; Why It's Chosen</a> · <a href="../whitepaper.html">Flagship White Paper</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Automate the system that has no API.</h2>
+      <p>Show us a screen-based workflow and we'll demonstrate discovery-to-production automation.</p>
+      <div class="btn-row"><a href="../about.html#contact" class="btn-primary">Schedule a Demo</a><a href="../resources.html" class="btn-secondary">More Resources</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+        <p>The AI-first insurance automation platform for Ontario mutual P&C carriers. Workflow, audit, and intelligence — beside your legacy systems.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../platform.html">Platform</a></li><li><a href="../solutions.html">Solutions</a></li><li><a href="../index.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="../resources.html">Resource Library</a></li><li><a href="../whitepaper.html">Flagship White Paper</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../about.html#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rivus. All rights reserved.</span>
+      <span class="disclaimer">Rivus is an independent platform and is not affiliated with any policy administration system vendor. Content is provided for informational purposes and does not constitute a binding offer.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rivus FAQ — deployment, security, data residency, pricing approach, AI governance, and how the platform coexists with your existing PAS.">
+<title>Frequently Asked Questions — Rivus</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="../platform.html">Platform</a></li>
+      <li><a href="../solutions.html">Solutions</a></li>
+      <li><a href="../resources.html" class="active">Resources</a></li>
+      <li><a href="../whitepaper.html">White Paper</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../about.html#contact" class="nav-cta">Request Demo</a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-narrow">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../resources.html">Resources</a> / FAQ</div>
+    <span class="resource-tag">Reference</span>
+    <h1>Frequently Asked Questions</h1>
+    <p class="lead">The questions mutual carriers ask most — about deployment, security, data, and how Rivus fits beside what you already run.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+
+    <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1rem">Deployment &amp; fit</h2>
+    <div class="faq-item"><button class="faq-q">Do we have to replace our policy administration system?</button><div class="faq-a"><div class="faq-a-inner">No. Rivus is explicitly designed to coexist with your existing PAS. There's no data migration and no cutover. The platform sits beside the legacy system, automates work, and produces an audit trail — and the legacy manual process is always available as a fallback. Read more in <a href="rip-and-replace-vs-operating-layer.html">Rip-and-Replace vs. Operating Layer</a>.</div></div></div>
+    <div class="faq-item"><button class="faq-q">How long until we see value?</button><div class="faq-a"><div class="faq-a-inner">The first production workflow typically goes live in about 90 days, with measurable ROI within Year 1. Each subsequent workflow deploys independently, so value accrues incrementally rather than waiting on a single big-bang launch.</div></div></div>
+    <div class="faq-item"><button class="faq-q">What if our PAS has no API?</button><div class="faq-a"><div class="faq-a-inner">That's the common case, and it's handled. Where APIs exist, the platform integrates natively. Where they don't, it uses AI-assisted browser automation to drive the existing screens — with verification on every step and a fallback to manual processing if anything looks wrong. See <a href="browser-automation-legacy-pas.html">Browser Automation for Legacy PAS</a>.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Which workflow should we automate first?</button><div class="faq-a"><div class="faq-a-inner">A high-volume, well-understood process such as renewal processing or new-business endorsement is a common first choice — enough repetition to deliver value quickly, with rules that are well-defined. We help you choose during a short discovery sprint.</div></div></div>
+
+    <h2 class="section-title" style="font-size:1.5rem;margin:2.5rem 0 1rem">Security &amp; compliance</h2>
+    <div class="faq-item"><button class="faq-q">Where is our data hosted?</button><div class="faq-a"><div class="faq-a-inner">Every component can run on Canadian infrastructure with data-residency controls. With local-LLM inference (Ollama/vLLM), even AI processing can keep PII within Canadian jurisdiction — supporting PIPEDA and provincial data-sovereignty requirements.</div></div></div>
+    <div class="faq-item"><button class="faq-q">How is the platform secured?</button><div class="faq-a"><div class="faq-a-inner">Keycloak-based authentication with SAML/OIDC and MFA; fine-grained RBAC with authority limits; TLS 1.3 in transit and AES-256 at rest; customer-managed encryption keys for object storage; private networking with only the reverse proxy exposed; and no secrets in code, config, or logs.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Does it help with FSRA examinations?</button><div class="faq-a"><div class="faq-a-inner">Yes — that's the core value. The platform produces a complete, reconstructable evidence chain for every transaction, which directly supports FSRA market-conduct examinations and board governance. See <a href="audit-trail-advantage.html">The Audit Trail Advantage</a>.</div></div></div>
+
+    <h2 class="section-title" style="font-size:1.5rem;margin:2.5rem 0 1rem">AI &amp; governance</h2>
+    <div class="faq-item"><button class="faq-q">Is the AI making decisions on its own?</button><div class="faq-a"><div class="faq-a-inner">No. The design is human-in-the-loop: agents prepare work, people decide. Every agent reports a confidence score, and below a configurable threshold human review is mandatory. Nothing consequential happens unsupervised. See <a href="human-in-the-loop.html">Human-in-the-Loop, Explained</a>.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Is the AI a black box?</button><div class="faq-a"><div class="faq-a-inner">No. Every AI output is logged with its evidence, confidence score, model identifier, and prompt version, and linked into the transaction's audit trail. An AI-assisted decision is more explainable than a manual one, because the reasoning is recorded. See <a href="ai-governance-insurance.html">Governing AI in Insurance Operations</a>.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Are we locked into one AI provider?</button><div class="faq-a"><div class="faq-a-inner">No. The platform uses an OpenAI-compatible model abstraction, so you can switch between cloud providers or move to locally-hosted models without changing platform code.</div></div></div>
+
+    <h2 class="section-title" style="font-size:1.5rem;margin:2.5rem 0 1rem">Technology &amp; commercials</h2>
+    <div class="faq-item"><button class="faq-q">What's the technology stack?</button><div class="faq-a"><div class="faq-a-inner">A production-grade, open-source core: FastAPI, React/TypeScript, PostgreSQL + pgvector, Playwright, LangGraph, Keycloak, and standard observability tooling — all deployable via Docker Compose. Full rationale in <a href="technology-stack.html">The Technology Stack</a>.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Are we locked into Rivus?</button><div class="faq-a"><div class="faq-a-inner">No. The stack is open-source, the APIs are documented, and the model layer is provider-neutral. You can host it, inspect it, and extend it yourself. Vendor independence is a design principle, not a marketing line.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Who do you work with?</button><div class="faq-a"><div class="faq-a-inner">Ontario mutual P&C carriers, typically writing $15M–$60M in annual premium, looking to modernize operations and governance without a multi-year core-replacement project.</div></div></div>
+    <div class="faq-item"><button class="faq-q">How does pricing work?</button><div class="faq-a"><div class="faq-a-inner">Engagements start with a scoped first workflow so value is proven before scale. We tailor commercials to carrier size and deployment footprint — <a href="../about.html#contact">contact us</a> for a conversation specific to your operations.</div></div></div>
+
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Didn't find your answer?</h2>
+      <p>Ask the team directly — we'll bring the relevant material and a working demo.</p>
+      <div class="btn-row"><a href="../about.html#contact" class="btn-primary">Contact Us</a><a href="../resources.html" class="btn-secondary">Browse Resources</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+        <p>The AI-first insurance automation platform for Ontario mutual P&C carriers. Workflow, audit, and intelligence — beside your legacy systems.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../platform.html">Platform</a></li><li><a href="../solutions.html">Solutions</a></li><li><a href="../index.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="../resources.html">Resource Library</a></li><li><a href="../whitepaper.html">Flagship White Paper</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../about.html#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rivus. All rights reserved.</span>
+      <span class="disclaimer">Rivus is an independent platform and is not affiliated with any policy administration system vendor. Content is provided for informational purposes and does not constitute a binding offer.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

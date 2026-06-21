@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="What Is an AI-First Insurance Platform? A plain-language primer on agents, human-in-the-loop review, and what AI-first really means in a regulated carrier.">
+<title>What Is an AI-First Insurance Platform? — Rivus</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="../platform.html">Platform</a></li>
+      <li><a href="../solutions.html">Solutions</a></li>
+      <li><a href="../resources.html" class="active">Resources</a></li>
+      <li><a href="../whitepaper.html">White Paper</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../about.html#contact" class="nav-cta">Request Demo</a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container-narrow">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../resources.html">Resources</a> / What Is an AI-First Insurance Platform?</div>
+    <span class="resource-tag">Learning Guide · Beginner</span>
+    <h1>What Is an AI-First Insurance Platform?</h1>
+    <p class="article-meta">June 2026 · ~7 min read</p>
+    <p class="lead">No jargon, no hype. A plain-language explanation of what "AI-first" actually means inside a regulated insurance carrier — and what it doesn't.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+    <div class="prose">
+      <p>"AI-first" gets used loosely. For some vendors it means a chatbot bolted onto an old product. That's not what we mean, and it's worth being precise — because the difference determines whether the technology is safe to put in a regulated carrier.</p>
+
+      <h2>"AI-first" vs. "AI-added"</h2>
+      <p><strong>AI-added</strong> means a legacy product gets a feature — a summarizer here, a chatbot there — while the underlying workflow stays manual. The AI is decorative.</p>
+      <p><strong>AI-first</strong> means the system is designed around AI agents as first-class participants in the work, with humans supervising. Intake, classification, extraction, and preparation are done by AI by default; people review and decide. The AI isn't a feature on the side — it's how the work flows.</p>
+
+      <blockquote>AI-added makes a screen prettier. AI-first changes who does the typing.</blockquote>
+
+      <h2>What's an "agent"?</h2>
+      <p>An agent is a narrowly-scoped AI worker with one job. Rather than one giant model trying to do everything, the platform uses several specialized agents, each with a defined task, a versioned set of instructions, and a confidence score it reports on its own output. For example:</p>
+      <ul>
+        <li>An <strong>intake classifier</strong> reads a submission and decides which workflow it belongs to.</li>
+        <li>An <strong>extraction agent</strong> pulls structured fields out of a PDF — and tells you how confident it is in each one.</li>
+        <li>A <strong>claims triage agent</strong> assesses severity and flags coverage questions.</li>
+      </ul>
+      <p>Narrow scope is a safety feature. A small agent with one job is easy to test, easy to audit, and limited in how much it could get wrong.</p>
+
+      <h2>The part that matters most: human-in-the-loop</h2>
+      <p>In a well-designed AI-first platform, agents <em>prepare</em> work; people <em>decide</em>. The AI does the tedious assembly — reading documents, extracting data, drafting the proposed transaction — and presents it to a human with all the supporting evidence. The human reviews and approves, edits, or rejects.</p>
+      <p>Crucially, each agent reports a confidence score, and below a set threshold human review is mandatory. The system escalates uncertainty rather than guessing. This is what keeps a person in control of every consequential decision. <a href="human-in-the-loop.html">Read more on how this works →</a></p>
+
+      <h2>Why this is the right shape for insurance</h2>
+      <p>Insurance is a regulated, high-stakes, evidence-heavy business. You can't have a black box making coverage decisions. But you also can't afford to have skilled underwriters spending 40–60% of their time re-keying data. AI-first resolves the tension: automate the assembly, keep humans on the judgment, and record everything.</p>
+
+      <p>And because the work flows through one system, a complete audit trail is produced automatically — which, for a mutual, turns out to be the most valuable part of all. <a href="audit-trail-advantage.html">Why the audit trail is the wedge →</a></p>
+
+      <h2>What AI-first is NOT</h2>
+      <ul>
+        <li><strong>Not autonomous.</strong> Nothing consequential happens without a human in the loop where it matters.</li>
+        <li><strong>Not a black box.</strong> Every AI output carries its evidence, confidence, and the model/prompt version that produced it.</li>
+        <li><strong>Not a rip-and-replace.</strong> It runs beside your existing PAS, not instead of it.</li>
+        <li><strong>Not locked to one AI vendor.</strong> A model-neutral abstraction lets you switch providers — or run models locally.</li>
+      </ul>
+
+      <div class="callout"><p><strong>In one line:</strong> an AI-first insurance platform uses supervised AI agents to do the tedious work, keeps humans in control of the decisions, and records evidence for everything — all beside the systems you already run.</p></div>
+
+      <hr>
+      <p class="muted">Next: <a href="human-in-the-loop.html">Human-in-the-Loop, Explained</a> · <a href="rip-and-replace-vs-operating-layer.html">Rip-and-Replace vs. Operating Layer</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Want to see it, not just read about it?</h2>
+      <p>A 30-minute demo on your own workflow is worth a hundred explainers.</p>
+      <div class="btn-row"><a href="../about.html#contact" class="btn-primary">Schedule a Demo</a><a href="../resources.html" class="btn-secondary">More Resources</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo">Rivus<span>.</span></a>
+        <p>The AI-first insurance automation platform for Ontario mutual P&C carriers. Workflow, audit, and intelligence — beside your legacy systems.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../platform.html">Platform</a></li><li><a href="../solutions.html">Solutions</a></li><li><a href="../index.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="../resources.html">Resource Library</a></li><li><a href="../whitepaper.html">Flagship White Paper</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../about.html#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rivus. All rights reserved.</span>
+      <span class="disclaimer">Rivus is an independent platform and is not affiliated with any policy administration system vendor. Content is provided for informational purposes and does not constitute a binding offer.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
